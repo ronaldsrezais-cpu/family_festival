@@ -1,0 +1,188 @@
+const programme = [
+  {
+    time: '10:00',
+    title: 'Festival gates open',
+    text: 'Families arrive, receive their welcome information and discover the activity zones.',
+  },
+  {
+    time: '11:00',
+    title: 'Home & Heart Family Cup',
+    text: 'Playful team challenges for families from Latvia and across Europe. No previous training required.',
+  },
+  {
+    time: '13:30',
+    title: 'Creative & movement activities',
+    text: 'Sport, games, family workshops and shared experiences in a relaxed festival atmosphere.',
+  },
+  {
+    time: '16:00',
+    title: 'European family celebration',
+    text: 'Closing moments, recognition of participating families and community celebration.',
+  },
+];
+
+const zones = [
+  'Family Cup Area',
+  'Movement & Play Zone',
+  'Creative Workshops',
+  'Partner Village',
+  'Information Point',
+  'Relax & Picnic Area',
+];
+
+const partners = ['European families', 'Project partners', 'Latvian Sports Federations Council', 'Local activity providers'];
+
+export default function Page() {
+  return (
+    <main>
+      <header className="site-header">
+        <a className="brand" href="#top" aria-label="Home & Heart home">
+          <span className="brand-mark">H&H</span>
+          <span>Home & Heart</span>
+        </a>
+        <nav>
+          <a href="#about">About</a>
+          <a href="#programme">Programme</a>
+          <a href="#map">Map</a>
+          <a href="#partners">Partners</a>
+          <a className="nav-button" href="#join">I will join</a>
+        </nav>
+      </header>
+
+      <section id="top" className="hero">
+        <div className="hero-bg hero-bg-one" />
+        <div className="hero-bg hero-bg-two" />
+        <div className="hero-content">
+          <p className="eyebrow">European family festival · Riga 2026</p>
+          <h1>Home & Heart European Festival</h1>
+          <p className="lead">
+            A warm, active and joyful day for families — bringing together movement, play,
+            creativity and European togetherness in the heart of Riga.
+          </p>
+          <div className="hero-actions">
+            <a className="primary-button" href="#about">Discover the festival</a>
+            <a className="secondary-button" href="#programme">View programme</a>
+          </div>
+        </div>
+        <aside className="event-card" aria-label="Event details">
+          <span className="date">22/08/2026</span>
+          <span>Uzvaras Park, Riga</span>
+          <span>Families from Latvia and Europe</span>
+          <strong>Free family-friendly activities</strong>
+        </aside>
+      </section>
+
+      <section className="countdown" aria-label="Festival countdown placeholder">
+        <div><strong>00</strong><span>Days</span></div>
+        <div><strong>00</strong><span>Hours</span></div>
+        <div><strong>00</strong><span>Minutes</span></div>
+        <div><strong>00</strong><span>Seconds</span></div>
+      </section>
+
+      <section id="about" className="section about-grid">
+        <div>
+          <p className="section-label">About the festival</p>
+          <h2>Where families meet, move and feel at home.</h2>
+        </div>
+        <div className="section-copy">
+          <p>
+            Home & Heart European Festival in Riga is designed as a welcoming event for
+            families, children and project partners. The day will centre around simple,
+            inclusive and fun activities that help families connect through movement and shared experiences.
+          </p>
+          <p>
+            The festival will also host the Home & Heart Family Cup, where Latvian families
+            join families from abroad in friendly, non-competitive challenges. The focus is not on sporting performance,
+            but on participation, joy and togetherness.
+          </p>
+          <ul className="highlight-list">
+            <li>✨ Family activities and movement games</li>
+            <li>🌍 European partner and family participation</li>
+            <li>💛 No previous training required</li>
+            <li>📍 Central location in Uzvaras Park, Riga</li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="programme" className="section programme-section">
+        <div className="section-heading">
+          <p className="section-label">Programme</p>
+          <h2>A day built around active family experiences.</h2>
+          <p>The detailed festival programme will be confirmed closer to the event.</p>
+        </div>
+        <div className="programme-list">
+          {programme.map((item) => (
+            <article className="programme-card" key={item.title}>
+              <time>{item.time}</time>
+              <h3>{item.title}</h3>
+              <p>{item.text}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section id="map" className="section map-section">
+        <div className="section-heading">
+          <p className="section-label">Festival map</p>
+          <h2>Activity zones in Uzvaras Park.</h2>
+          <p>Replace this visual block with the final festival map when ready.</p>
+        </div>
+        <div className="map-card">
+          <div className="map-visual">
+            <span className="pin pin-one">Family Cup</span>
+            <span className="pin pin-two">Stage</span>
+            <span className="pin pin-three">Info</span>
+            <span className="pin pin-four">Relax</span>
+          </div>
+          <div className="zones">
+            {zones.map((zone) => <span key={zone}>{zone}</span>)}
+          </div>
+        </div>
+      </section>
+
+      <section className="section quote-section">
+        <div className="quote-card">
+          <p>
+            “Home & Heart is about creating a place where families can discover, play and connect —
+            across languages, cultures and generations.”
+          </p>
+          <span>Home & Heart project team</span>
+        </div>
+      </section>
+
+      <section id="join" className="section join-section">
+        <p className="section-label">For families and partners</p>
+        <h2>Practical information will follow.</h2>
+        <p>
+          Participating families will receive further information about dietary restrictions,
+          preferences, accommodation and logistics, including travel from Riga Airport to the hotel.
+        </p>
+        <a className="primary-button" href="mailto:info@example.com?subject=Home%20%26%20Heart%20Festival">Contact the organisers</a>
+      </section>
+
+      <section id="partners" className="section partners-section">
+        <p className="section-label">Together with</p>
+        <div className="partner-grid">
+          {partners.map((partner) => <span key={partner}>{partner}</span>)}
+        </div>
+      </section>
+
+      <footer className="footer">
+        <div className="eu-block">
+          <div className="eu-logo" aria-label="European Union logo placeholder">
+            <span>EU</span>
+          </div>
+          <p>
+            Co-funded by the European Union. Views and opinions expressed are however those of the author(s) only
+            and do not necessarily reflect those of the European Union or the European Education and Culture Executive Agency.
+            Neither the European Union nor the granting authority can be held responsible for them.
+          </p>
+        </div>
+        <div className="footer-bottom">
+          <span>Home & Heart · European Festival in Riga</span>
+          <span>22 August 2026 · Uzvaras Park</span>
+        </div>
+      </footer>
+    </main>
+  );
+}
